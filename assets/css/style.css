@@ -321,10 +321,118 @@ h1 {
   margin-right: 0.7em;
 }
 
+/* ── Tools ────────────────────────────────────────────────────────── */
+
+.tool-list { list-style: none; padding: 0; text-align: center; }
+.prose .tool-list li { margin: 0 0 1.25rem; }
+.tool-list .dek { display: block; margin: 0; font-size: 0.95rem; }
+
+/* Evaporating cloud: the editor breaks out of the text column so the
+   five-box diagram has room. Arrows are an SVG layer drawn by the script. */
+.prose > .ec {
+  --ec-width: min(58rem, 100vw - 2.5rem);
+  width: var(--ec-width);
+  max-width: none;
+  margin: 3rem calc((100% - var(--ec-width)) / 2) 3.5rem;
+}
+.ec-diagram {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas: "a b d" "a c dp";
+  gap: 2.5rem 4rem;
+  align-items: center;
+}
+.ec-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--marks);
+}
+.ec-arrows line, .ec-arrows path { fill: none; stroke: currentColor; stroke-width: 1.25; }
+.ec-arrows marker path { fill: currentColor; stroke: none; }
+.ec-arrows .ec-conflict { stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+
+.ec-box {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0.55rem 0.85rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--lines);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s;
+  cursor: text;
+}
+.ec-box:focus-within { border-color: var(--marks); }
+.ec-box[data-box="a"] { grid-area: a; }
+.ec-box[data-box="b"] { grid-area: b; }
+.ec-box[data-box="c"] { grid-area: c; }
+.ec-box[data-box="d"] { grid-area: d; }
+.ec-box[data-box="dp"] { grid-area: dp; }
+
+.ec-tag, .ec-label, .ec-toolbar button {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--caps-spacing);
+}
+.ec-tag { display: block; text-align: center; font-size: 0.86rem; color: var(--muted); }
+
+.ec textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--strong);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: none;
+  overflow: hidden;
+}
+.ec textarea:focus { outline: none; }
+.ec textarea::placeholder { color: var(--muted); font-style: italic; opacity: 1; }
+.ec-box textarea { text-align: center; }
+
+.ec-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin-top: 2rem; }
+.ec-toolbar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s;
+}
+.ec-toolbar button:hover, .ec-toolbar button[data-armed] { color: var(--strong); }
+
+.ec-panel { max-width: var(--column); margin: 3rem auto 0; }
+.prose .ec-label { margin: 0 0 0.75rem; text-align: center; font-weight: 700; color: var(--strong); }
+.ec-read [data-say] { color: var(--strong); }
+.ec-read [data-say].is-empty { color: var(--muted); font-style: italic; }
+
+.ec-assumptions label { display: block; margin-bottom: 1.1rem; }
+.ec-hint { display: block; font-size: 0.86rem; font-style: italic; color: var(--muted); }
+.ec-assumptions textarea { padding: 0.2rem 0; border-bottom: 1px dotted var(--marks); }
+.ec-assumptions textarea:focus { border-bottom-color: var(--text); }
+
 @media (max-width: 40rem) {
   body { padding-top: 2.5rem; }
   .site-header { margin-bottom: 3.5rem; }
   /* Footer links wrap onto centered lines; drop the dashes so no line ends on one. */
   .site-footer nav { column-gap: 1.1rem; }
   .site-footer nav a:not(:last-child)::after { content: none; }
+  /* Cloud turns on its side: wants on top, needs below, objective last. */
+  .ec-diagram {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "d dp" "b c" "a a";
+    gap: 2.75rem 2.5rem;
+  }
+  .ec-box[data-box="a"] { justify-self: center; width: 75%; }
   

@@ -1,0 +1,59 @@
+{{- /* The evaporating cloud editor. In Markdown: {{< evaporating-cloud >}}
+       Markup only; behaviour lives in assets/js/evaporating-cloud.js. */ -}}
+<div class="ec" data-ec>
+  <div class="ec-diagram">
+    <svg class="ec-arrows" aria-hidden="true">
+      <defs>
+        <marker id="ec-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z"/>
+        </marker>
+      </defs>
+      <g></g>
+    </svg>
+    <label class="ec-box" data-box="a"><span class="ec-tag">A · Objective</span><textarea data-field="a" rows="1" placeholder="what both sides want in the end"></textarea></label>
+    <label class="ec-box" data-box="b"><span class="ec-tag">B · Need</span><textarea data-field="b" rows="1" placeholder="what D protects"></textarea></label>
+    <label class="ec-box" data-box="c"><span class="ec-tag">C · Need</span><textarea data-field="c" rows="1" placeholder="what D′ protects"></textarea></label>
+    <label class="ec-box" data-box="d"><span class="ec-tag">D · Want</span><textarea data-field="d" rows="1" placeholder="one side of the conflict"></textarea></label>
+    <label class="ec-box" data-box="dp"><span class="ec-tag">D′ · Want</span><textarea data-field="dp" rows="1" placeholder="the other side"></textarea></label>
+  </div>
+
+  <div class="ec-toolbar">
+    <button type="button" data-action="copy">Copy link</button>
+    <button type="button" data-action="example">Load example</button>
+    <button type="button" data-action="clear">Clear</button>
+  </div>
+
+  <div class="ec-panel">
+    <p class="ec-label">Read it aloud</p>
+    <ol class="ec-read">
+      <li>In order to <span data-say="a" data-placeholder="A"></span>, we must <span data-say="b" data-placeholder="B"></span>.</li>
+      <li>In order to <span data-say="b" data-placeholder="B"></span>, we must <span data-say="d" data-placeholder="D"></span>.</li>
+      <li>In order to <span data-say="a" data-placeholder="A"></span>, we must <span data-say="c" data-placeholder="C"></span>.</li>
+      <li>In order to <span data-say="c" data-placeholder="C"></span>, we must <span data-say="dp" data-placeholder="D′"></span>.</li>
+      <li>But we can’t <span data-say="d" data-placeholder="D"></span> and <span data-say="dp" data-placeholder="D′"></span> at the same time.</li>
+    </ol>
+  </div>
+
+  <div class="ec-panel">
+    <p class="ec-label">Assumptions</p>
+    <div class="ec-assumptions">
+      <label><span class="ec-hint">In order to A, we must B, because…</span><textarea data-field="ab" rows="1"></textarea></label>
+      <label><span class="ec-hint">In order to B, we must D, because…</span><textarea data-field="bd" rows="1"></textarea></label>
+      <label><span class="ec-hint">In order to A, we must C, because…</span><textarea data-field="ac" rows="1"></textarea></label>
+      <label><span class="ec-hint">In order to C, we must D′, because…</span><textarea data-field="cdp" rows="1"></textarea></label>
+      <label><span class="ec-hint">We can’t have both D and D′, because…</span><textarea data-field="ddp" rows="1"></textarea></label>
+    </div>
+  </div>
+
+  <div class="ec-panel">
+    <p class="ec-label">Injection</p>
+    <div class="ec-assumptions">
+      <label><span class="ec-hint">What would make one of those assumptions untrue?</span><textarea data-field="injection" rows="1"></textarea></label>
+    </div>
+  </div>
+
+  <noscript><p class="ec-hint">This tool needs JavaScript to run.</p></noscript>
+</div>
+{{ with resources.Get "js/evaporating-cloud.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint -}}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
