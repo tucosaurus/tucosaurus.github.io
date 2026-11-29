@@ -220,6 +220,17 @@ h1 {
 .prose thead { background: var(--bg-soft); }
 .prose th { font-weight: 400; }
 
+/* Haiku: centered three-liners with the poet in small caps */
+.prose .haiku { margin: 3rem auto; text-align: center; }
+.prose .haiku p { text-indent: 0; margin: 0; }
+.prose .haiku p:first-child { font-style: italic; line-height: 1.75; }
+.prose .haiku .poet {
+  margin-top: 0.6rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 /* Opt-in drop cap: `dropcap: true` in front matter */
 .dropcap > p:first-of-type { text-indent: 0; }
 .dropcap > p:first-of-type::first-letter {
