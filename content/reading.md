@@ -4,7 +4,7 @@ build:
   list: never
 ---
 
-Couple of books I've read and online writing I have on my bookmarks. I haven't tracked all my reading throughout. This is just a list that I recall at the top of my head and what I remember to put down here later.
+Couple of books I've read and online writing I have on my bookmarks. I haven't tracked all my reading throughout.
 
 ## Books that changed me
 
