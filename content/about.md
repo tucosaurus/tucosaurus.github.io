@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "Who I am, and how I got here."
 build:
   list: never
 ---

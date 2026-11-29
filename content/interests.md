@@ -24,5 +24,5 @@ build:
 - Spending time with my kid
 - Trying to do zone 2 runs
 - Cycling
-- Swimming: quite enamored with open sea swimming at the moment
+- Swimming: quite enamoured with open sea swimming at the moment
 - [Reading](/reading/)

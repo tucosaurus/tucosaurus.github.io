@@ -5,7 +5,7 @@ description: "Every element the stylesheet styles, in one place. Delete before p
 draft: true
 ---
 
-This is a paragraph with a [highlighted link](https://example.com) in it. Hover it and the yellow slides. The text is set in Iowan Old Style where it's available, and paragraphs after the first are indented rather than spaced, like a book.
+This is a paragraph with a [highlighted link](https://example.com) in it. Hover it and the yellow slides. The text is set in Iowan Old Style where it's available, and paragraphs are separated by a little space.
 
 A second paragraph, to show the indent. It runs on for a little while so the line wraps at least once and you can see the measure and the leading together.
 

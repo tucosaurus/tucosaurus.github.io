@@ -1,6 +1,6 @@
 baseURL = "https://tucosaurus.com/"
 locale = "en-US"
-title = "tucosaurus"
+title = "Akash Mishra"
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
@@ -15,8 +15,8 @@ enableRobotsTXT = true
     name = "GitHub"
     url = "https://github.com/tucosaurus"
   [[params.social]]
-    name = "Twitter"
-    url = "https://twitter.com/tucosaurus"
+    name = "X"
+    url = "https://x.com/tucosaurus"
   [[params.social]]
     name = "LinkedIn"
     url = "https://www.linkedin.com/in/tucosaurus/"

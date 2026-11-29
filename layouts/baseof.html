@@ -16,7 +16,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="{{ "/" | relURL }}">{{ site.Params.author }}</a>
+    <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
     <nav>
       {{ $current := . }}
       {{ range site.Menus.main }}

@@ -16,6 +16,8 @@
   --serif: "Iowan Old Style", "Newsreader", Georgia, serif;
   --mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
 
+  --caps-spacing: 0.05em;
+
   --column: 36rem;
   --column-wide: 40rem;
 
@@ -66,7 +68,7 @@ a { color: inherit; text-decoration: none; }
 
 .site-header, .site-footer, .eyebrow {
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--caps-spacing);
 }
 
 /* ── Header & footer ──────────────────────────────────────────────── */
@@ -203,7 +205,6 @@ h1 {
   padding: 1.25rem;
   background: var(--bg-soft);
   border-radius: 3px;
-  text-indent: 0;
 }
 .prose img {
   display: block;
@@ -222,17 +223,16 @@ h1 {
 
 /* Haiku: centered three-liners with the poet in small caps */
 .prose .haiku { margin: 3rem auto; text-align: center; }
-.prose .haiku p { text-indent: 0; margin: 0; }
+.prose .haiku p { margin: 0; }
 .prose .haiku p:first-child { font-style: italic; line-height: 1.75; }
 .prose .haiku .poet {
   margin-top: 0.6rem;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--caps-spacing);
   color: var(--muted);
 }
 
 /* Opt-in drop cap: `dropcap: true` in front matter */
-.dropcap > p:first-of-type { text-indent: 0; }
 .dropcap > p:first-of-type::first-letter {
   float: left;
   font-size: 4.1em;
@@ -248,14 +248,6 @@ h1 {
   margin-top: 4.5rem;
   text-align: center;
 }
-.post-end h2 {
-  font-size: 1rem;
-  font-weight: 700;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.04em;
-  color: var(--strong);
-  margin: 0 0 0.75rem;
-}
 .post-end p {
   font-size: 0.86rem;
   font-style: italic;
@@ -263,18 +255,20 @@ h1 {
   margin: 0;
 }
 
-/* ── Archive list with dotted leaders (no dates; newest first) ─────────────────────────────── */
+/* ── Archive list (dotted leaders, no dates) ──────────────────────── */
 
 .archive { margin-top: 4rem; }
 .archive-more { text-align: center; margin: 1.5rem 0 0; font-size: 0.86rem; font-style: italic; }
 .post-end + .archive, .archive + .post-end { margin-top: 4.5rem; }
-.archive > h2 {
+/* Section labels at the end of a post and on the home page share one style. */
+.archive > h2, .post-end h2 {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--strong);
   text-align: center;
   margin: 0 0 1.25rem;
 }
+.post-end h2 { margin-bottom: 0.75rem; }
 .archive-item {
   display: flex;
   align-items: baseline;
@@ -303,14 +297,14 @@ h1 {
   font-size: 0.9rem;
   line-height: 1.5;
 }
-.prose .epigraph p { margin: 0; text-indent: 0; }
+.prose .epigraph p { margin: 0; }
 .prose .epigraph p:first-child { font-style: italic; }
 .prose .epigraph .poet {
   margin-top: 0.4rem;
   text-align: right;
   color: var(--muted);
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--caps-spacing);
 }
 .prose .epigraph .poet::before { content: "— "; }
 .prose .epigraph a { color: inherit; background: none; transition: color .15s; }
@@ -322,12 +316,10 @@ h1 {
 .now-label {
   font-weight: 700;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--caps-spacing);
   color: var(--strong);
   margin-right: 0.7em;
 }
-
-
 
 @media (max-width: 40rem) {
   body { padding-top: 2.5rem; }

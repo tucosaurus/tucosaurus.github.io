@@ -1,5 +1,6 @@
 ---
 title: "Home"
+description: "A software engineer thinking out loud about building software and teams, what I'm learning, and whatever else is on my mind."
 now: |
   Reading my way through Goldratt's books, building a harness to make engineers more productive, and getting hooked on open sea swimming.
 ---
