@@ -4,6 +4,11 @@ build:
   list: never
 ---
 
+<div class="haiku">
+<p>Going deeper,<br>and still deeper —<br>green mountains.</p>
+<p class="poet"><a href="/posts/haikus-i-love/">Santōka</a></p>
+</div>
+
 Couple of books I've read and online writing I have on my bookmarks. I haven't tracked all my reading throughout.
 
 ## Books that changed me

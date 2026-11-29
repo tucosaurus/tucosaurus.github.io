@@ -45,6 +45,11 @@ I used to collect haiku. I love how they can say so little and stay with you for
 </div>
 
 <div class="haiku">
+<p>Going deeper,<br>and still deeper —<br>green mountains.</p>
+<p class="poet">Santōka</p>
+</div>
+
+<div class="haiku">
 <p>The cool breeze<br>came to me<br>by a winding road.</p>
 <p class="poet">Issa</p>
 </div>
