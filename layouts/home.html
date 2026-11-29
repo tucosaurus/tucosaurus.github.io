@@ -3,6 +3,13 @@
   {{ .Content }}
 </section>
 
+{{ with .Params.now }}
+<aside class="post-end">
+  <h2>Now</h2>
+  <p>{{ . | markdownify }}</p>
+</aside>
+{{ end }}
+
 {{ $posts := where site.RegularPages "Section" "posts" }}
 {{ with $posts }}
 <nav class="archive">
@@ -10,12 +17,5 @@
   {{ partial "archive.html" (dict "pages" (first 10 .) "current" nil) }}
   {{ if gt (len .) 10 }}<p class="archive-more"><a href="{{ "posts/" | relURL }}">All writing</a></p>{{ end }}
 </nav>
-{{ end }}
-
-{{ with .Params.now }}
-<aside class="post-end">
-  <h2>Now</h2>
-  <p>{{ . | markdownify }}</p>
-</aside>
 {{ end }}
 {{ end }}
