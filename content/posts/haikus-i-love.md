@@ -30,7 +30,7 @@ I used to collect haiku. Somewhere along the way the collection went missing, an
 </div>
 
 <div class="haiku">
-<p>Little snail,<br>climb Mount Fuji<br>slowly, slowly</p>
+<p>Easy now, snail.<br>Climb Mount Fuji<br>at your own pace.</p>
 <p class="poet">Issa</p>
 </div>
 
@@ -50,12 +50,17 @@ I used to collect haiku. Somewhere along the way the collection went missing, an
 </div>
 
 <div class="haiku">
+<p>Coming up the mountain path,<br>something catches at my heart —<br>a violet.</p>
+<p class="poet">Bashō</p>
+</div>
+
+<div class="haiku">
 <p>Showing its back<br>then its front<br>the maple leaf falls</p>
 <p class="poet">Ryōkan</p>
 </div>
 
 <div class="haiku">
-<p>Summer grass:<br>all that’s left<br>of warriors’ dreams</p>
+<p>Summer grass —<br>here is where the warriors<br>dreamed.</p>
 <p class="poet">Bashō</p>
 </div>
 
