@@ -5,7 +5,7 @@ description: "A small collection, started again from the one I couldn't forget."
 draft: false
 ---
 
-I used to collect haiku. I love how they can so little and stay with you for a very long time. Somewhere along the way the collection went missing until Craig Mod's Things Become Other Things reminded me of them. Now, I am adding them below as I find them.
+I used to collect haiku. I love how they can say so little and stay with you for a very long time. Somewhere along the way the collection went missing until Craig Mod's *Things Become Other Things* reminded me of them. Now, I am adding them below as I find them.
 
 <div class="haiku">
 <p>In the utter darkness<br>of a moonless night<br>a powerful wind embraces.</p>
