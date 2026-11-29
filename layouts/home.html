@@ -4,9 +4,8 @@
 </section>
 
 {{ with .Params.now }}
-<aside class="post-end">
-  <h2>Now</h2>
-  <p>{{ . | markdownify }}</p>
+<aside class="now">
+  <p><span class="now-label">Now</span>{{ . | markdownify }}</p>
 </aside>
 {{ end }}
 

@@ -4,7 +4,7 @@ now: |
   Reading my way through Goldratt's books, building a harness to make engineers more productive, and getting hooked on open sea swimming.
 ---
 
-<div class="haiku">
+<div class="epigraph">
 <p>Easy now, snail.<br>Climb Mount Fuji<br>at your own pace.</p>
 <p class="poet"><a href="/posts/haikus-i-love/">Issa</a></p>
 </div>

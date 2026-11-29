@@ -100,7 +100,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ── Shared text column ───────────────────────────────────────────── */
 
-.prose > *, .article-header, .intro, .archive, .post-end {
+.prose > *, .article-header, .intro, .archive, .post-end, .now {
   max-width: var(--column);
   margin-left: auto;
   margin-right: auto;
@@ -293,6 +293,39 @@ h1 {
 .intro { margin-bottom: 3rem; }
 .intro p { margin: 0 0 0.9rem; }
 .intro em { color: var(--strong); }
+
+/* Epigraph: a haiku set like a book's chapter epigraph, pushed to the
+   right edge of the column, smaller and tighter than the body text. */
+.prose .epigraph {
+  width: fit-content;
+  max-width: 75%;
+  margin: 0 0 2.25rem auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.prose .epigraph p { margin: 0; text-indent: 0; }
+.prose .epigraph p:first-child { font-style: italic; }
+.prose .epigraph .poet {
+  margin-top: 0.4rem;
+  text-align: right;
+  color: var(--muted);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+}
+.prose .epigraph .poet::before { content: "— "; }
+.prose .epigraph a { color: inherit; background: none; transition: color .15s; }
+.prose .epigraph a:hover { color: var(--strong); }
+
+/* Now: a run-in small-caps label on an upright paragraph, set off by a hairline. */
+.now { padding-top: 1.1rem; border-top: 1px solid var(--lines); }
+.now p { margin: 0; font-size: 0.95rem; text-wrap: pretty; }
+.now-label {
+  font-weight: 700;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--strong);
+  margin-right: 0.7em;
+}
 
 
 
