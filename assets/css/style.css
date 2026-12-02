@@ -312,7 +312,7 @@ h1 {
 
 /* Now: a run-in small-caps label on an upright paragraph, set off by a hairline. */
 .now { padding-top: 1.1rem; border-top: 1px solid var(--lines); }
-.now p { margin: 0; font-size: 0.95rem; text-wrap: pretty; }
+.now p { margin: 0; text-wrap: pretty; }
 .now-label {
   font-weight: 700;
   font-variant-caps: all-small-caps;
