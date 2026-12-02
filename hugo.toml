@@ -44,3 +44,5 @@ enableRobotsTXT = true
     noClasses = false
   [markup.goldmark.renderer]
     unsafe = true
+  [markup.goldmark.parser.attribute]
+    block = true

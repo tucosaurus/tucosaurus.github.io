@@ -1,0 +1,43 @@
+{{- /*
+  A tweet, pulled in at build time from X's oEmbed endpoint.
+  In Markdown:
+    {{< tweet "https://x.com/handle/status/123" >}}
+  Default: a static quote card in the site's style. The text is fetched once and
+  cached by Hugo, and readers load nothing from x.com.
+  Add embed=true for X's own live widget (loads X's script in the reader's browser):
+    {{< tweet url="https://x.com/handle/status/123" embed=true >}}
+  Optional: name="..." overrides the display name.
+  Recommended: text="..." keeps a copy of the tweet in the post. It is used whenever
+  the fetch fails (tweet deleted, account gone, X offline), so the card still renders.
+*/ -}}
+{{- $url := .Get "url" | default (.Get 0) -}}
+{{- $embed := .Get "embed" | default false -}}
+{{- $handle := index (split (strings.TrimPrefix "/" (urls.Parse $url).Path) "/") 0 -}}
+{{- $api := printf "https://publish.x.com/oembed?omit_script=1&dnt=true&url=%s" (querify "u" $url | strings.TrimPrefix "u=") -}}
+{{- $data := dict -}}
+{{- with try (resources.GetRemote $api) -}}
+  {{- with .Err -}}
+    {{- if not ($.Get "text") -}}{{- warnf "tweet: couldn't fetch %s: %s" $url . -}}{{- end -}}
+  {{- else with .Value -}}
+    {{- $data = . | transform.Unmarshal -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $embed $data.html -}}
+{{ $data.html | safeHTML }}
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+{{- else -}}
+{{- $name := .Get "name" | default $data.author_name | default (printf "@%s" $handle) -}}
+{{- $text := "" -}}
+{{- with findRESubmatch `(?s)<p[^>]*>(.*?)</p>` ($data.html | default "") 1 -}}
+  {{- $text = printf "<p>%s</p>" (index . 0 1) | safeHTML -}}
+{{- else with $.Get "text" -}}
+  {{- $text = printf "<p>%s</p>" (. | htmlEscape) | safeHTML -}}
+{{- end -}}
+{{- if not $text -}}{{- errorf "tweet: couldn't get the text of %s" $url -}}{{- end -}}
+<figure class="tweet">
+  <blockquote cite="{{ $url }}">
+    {{ $text }}
+  </blockquote>
+  <figcaption>{{ $name }}{{ if ne $name (printf "@%s" $handle) }} <span class="tweet-handle">@{{ $handle }}</span>{{ end }}, <a href="{{ $url }}">on X</a></figcaption>
+</figure>
+{{- end -}}

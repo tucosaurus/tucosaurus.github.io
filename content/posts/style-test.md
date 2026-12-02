@@ -15,6 +15,11 @@ A second paragraph, to show the indent. It runs on for a little while so the lin
 
 > A quote sits in a card with a small ornament riding its top edge. It's italic, and slightly wider than the text column.
 
+A short quote you're replying to can be lighter:
+
+> No box, no ornament: just italic, set in behind a hairline.
+{.light}
+
 - A list with circle markers
 - *Emphasis* and **strong** text
 - Some `inline code`
