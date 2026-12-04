@@ -1,0 +1,40 @@
+{{- /* The current reality tree editor. In Markdown: {{< current-reality-tree >}}
+       An empty frame only: assets/js/current-reality-tree.js builds the
+       boxes (edited in place), lays out the tree and draws it, all in the browser. The
+       frame stays hidden until the script runs. */ -}}
+<div class="crt" data-crt hidden>
+  <div class="crt-scroll">
+    <div class="crt-diagram">
+      <svg class="crt-arrows" aria-hidden="true">
+        <defs>
+          <marker id="crt-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z"/>
+          </marker>
+        </defs>
+        <g></g>
+      </svg>
+      <div class="crt-nodes"></div>
+    </div>
+  </div>
+
+  <div class="ec-toolbar">
+    <button type="button" data-action="add">Add statement</button>
+    <button type="button" data-action="copy">Copy link</button>
+    <button type="button" data-action="example">Load example</button>
+    <button type="button" data-action="clear">Clear</button>
+  </div>
+
+  <div class="ec-panel">
+    <p class="ec-label">Read it aloud</p>
+    <ol class="crt-read"></ol>
+  </div>
+
+  <div class="ec-panel">
+    <p class="ec-label">Root causes</p>
+    <ul class="crt-roots"></ul>
+  </div>
+</div>
+<noscript><p class="ec-hint">This tool runs in your browser and needs JavaScript.</p></noscript>
+{{ with resources.Get "js/current-reality-tree.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint -}}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

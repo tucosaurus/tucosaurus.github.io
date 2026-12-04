@@ -11,7 +11,7 @@ build:
 
 - Building sites for friends and family running small businesses in India. Recent: [Mfosys](https://mfosys.in) and [Gunjan Dewan](https://gunjandewan.com)
 - A mobile app for making AI stories and variations of a song for my kid
-- Visualisers for Goldratt's thinking tools: an [evaporating cloud](/tools/evaporating-cloud/), with current reality trees next
+- Visualisers for Goldratt's thinking tools: a [current reality tree](/tools/current-reality-tree/) and an [evaporating cloud](/tools/evaporating-cloud/)
 
 ### Professional
 

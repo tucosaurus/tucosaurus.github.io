@@ -6,6 +6,8 @@
 //   - localStorage, so coming back to the page without a link keeps your work.
 // Nothing is ever sent to a server.
 
+import { encode, decode, twice, flash } from "./tool-kit.js";
+
 const KEY = "evaporating-cloud:v1";
 
 const EXAMPLE = {
@@ -160,32 +162,6 @@ function init(root) {
     }
   });
 
-  // Destructive buttons need a second press within three seconds, instead of
-  // a confirm() dialog.
-  function twice(btn, prompt, action) {
-    const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
-    clearTimeout(btn._reset);
-    if (btn.dataset.armed) {
-      delete btn.dataset.armed;
-      btn.textContent = label;
-      action();
-      return;
-    }
-    btn.dataset.armed = "1";
-    btn.textContent = prompt;
-    btn._reset = setTimeout(() => {
-      delete btn.dataset.armed;
-      btn.textContent = label;
-    }, 3000);
-  }
-
-  function flash(btn, text) {
-    const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
-    btn.textContent = text;
-    clearTimeout(btn._reset);
-    btn._reset = setTimeout(() => (btn.textContent = label), 2000);
-  }
-
   window.addEventListener("hashchange", () => write(load()));
 
   let frame;
@@ -218,15 +194,4 @@ function zigzag(p, q) {
     d += ` L${p.x + dx * t + nx * s},${p.y + dy * t + ny * s}`;
   }
   return d + ` L${q.x},${q.y}`;
-}
-
-// UTF-8 safe base64url, so the hash survives any text.
-function encode(str) {
-  let bin = "";
-  new TextEncoder().encode(str).forEach((b) => (bin += String.fromCharCode(b)));
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-function decode(str) {
-  const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/"));
-  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
 }
